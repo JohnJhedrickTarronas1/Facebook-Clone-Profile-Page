@@ -3,8 +3,10 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = "change-this-secret-key"
-DEBUG = True  # set to False on PythonAnywhere
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".pythonanywhere.com"]
+DEBUG = False
+ALLOWED_HOSTS = ALLOWED_HOSTS = ['tarronas1.pythonanywhere.com']
+STATIC_URL = 'static/'
+STATIC_ROOT = '/home/tarronas1/Facebook-Clone-Profile-Page/staticfiles'
 
 INSTALLED_APPS = [
     "django.contrib.admin",
