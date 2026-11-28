@@ -5,7 +5,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "change-this-secret-key"
 DEBUG = False
 ALLOWED_HOSTS = ALLOWED_HOSTS = ['tarronas1.pythonanywhere.com']
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATIC_ROOT = '/home/tarronas1/Facebook-Clone-Profile-Page/staticfiles'
 
 INSTALLED_APPS = [
@@ -50,13 +50,15 @@ TIME_ZONE = "Asia/Manila"
 USE_I18N = True
 USE_TZ = True
 
-# Static files (CSS, JS, default images)
+
 STATIC_URL = "/static/"
-STATICFILES_DIRS = [BASE_DIR / "static"]
+SSTATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# Media files (user uploads)
-MEDIA_URL = "/media/"
+
+MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
