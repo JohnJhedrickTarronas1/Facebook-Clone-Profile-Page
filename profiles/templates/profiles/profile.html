@@ -1,0 +1,93 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ profile.full_name }} | Profile</title>
+  <link rel="icon" href="{% static 'images/logo.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <img class="logo" src="{% static 'images/logo.svg' %}" alt="Logo">
+    <input class="search" type="search" placeholder="Search" aria-label="Search">
+    <img class="topbar-avatar" src="{{ profile.avatar_url }}" alt="">
+  </header>
+
+  {% if messages %}<div class="messages">{% for m in messages %}<p class="msg">{{ m }}</p>{% endfor %}</div>{% endif %}
+
+  <div class="profile-top">
+    <div class="inner">
+      <div class="cover">
+        <img src="{{ profile.cover_url }}" alt="Cover photo">
+        <button class="btn btn-light" data-open>Edit cover photo</button>
+      </div>
+      <div class="head">
+        <div class="avatar-wrap">
+          <img class="avatar" src="{{ profile.avatar_url }}" alt="{{ profile.full_name }}">
+          <button class="cam" data-open aria-label="Update profile picture">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 14a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+          </button>
+        </div>
+        <div class="who">
+          <h1>{{ profile.full_name }}</h1>
+          <p class="muted">{{ profile.bio|default:"Add a short bio to introduce yourself." }}</p>
+        </div>
+        <div class="actions"><button class="btn btn-blue" data-open>Edit profile</button></div>
+      </div>
+      <nav class="tabs" aria-label="Profile sections">
+        <a class="active" href="#">Posts</a><a href="#">About</a><a href="#">Friends</a><a href="#">Photos</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="content">
+    <aside>
+      <div class="card">
+        <h2>Intro</h2>
+        <p>{{ profile.bio|default:"No bio yet." }}</p>
+        {% if profile.works_at %}<p>Works at <strong>{{ profile.works_at }}</strong></p>{% endif %}
+        {% if profile.lives_in %}<p>Lives in <strong>{{ profile.lives_in }}</strong></p>{% endif %}
+        <p class="muted">Joined {{ profile.created_at|date:"F Y" }}</p>
+        <button class="btn btn-light full" data-open>Edit details</button>
+      </div>
+    </aside>
+
+    <section>
+      <div class="card composer">
+        <img class="avatar-sm" src="{{ profile.avatar_url }}" alt="">
+        <button class="pill" data-open>What's on your mind?</button>
+      </div>
+      <article class="card post">
+        <div class="post-head"><img class="avatar-sm" src="{{ profile.avatar_url }}" alt="">
+          <div><strong>{{ profile.full_name }}</strong><div class="muted small">Just now</div></div></div>
+        <p>Tapos nako sa Activities</p>
+        <div class="post-actions"><button>Like</button><button>Comment</button><button>Share</button></div>
+      </article>
+      <article class="card post">
+        <div class="post-head"><img class="avatar-sm" src="{{ profile.avatar_url }}" alt="">
+          <div><strong>{{ profile.full_name }}</strong><div class="muted small">Yesterday</div></div></div>
+        <p>Longganisa For Sale.</p>
+        <div class="post-actions"><button>Like</button><button>Comment</button><button>Share</button></div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="editDialog" {% if form.errors %}data-open-on-load{% endif %}>
+    <div class="dlg-head"><h2>Edit profile</h2><button class="close" data-close aria-label="Close">&times;</button></div>
+    <form method="post" enctype="multipart/form-data" class="dlg-body">
+      {% csrf_token %}
+      <div class="preview-row">
+        <img id="preview" class="avatar-preview" src="{{ profile.avatar_url }}" alt="Profile picture preview">
+        <div class="field grow"><label for="{{ form.profile_picture.id_for_label }}">Profile picture</label>{{ form.profile_picture }}{{ form.profile_picture.errors }}</div>
+      </div>
+      {% for field in form %}{% if field.name != "profile_picture" %}
+        <div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>
+      {% endif %}{% endfor %}
+      <div class="dlg-foot"><button type="button" class="btn btn-light" data-close>Cancel</button><button type="submit" class="btn btn-blue">Save changes</button></div>
+    </form>
+  </dialog>
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
